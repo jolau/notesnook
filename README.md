@@ -8,6 +8,49 @@
 <a href="https://notesnook.com/">Website</a> | <a href="https://notesnook.com/about">About us</a> | <a href="https://notesnook.com/roadmap">Roadmap</a> | <a href="https://notesnook.com/downloads">Downloads</a> | <a href="https://twitter.com/@notesnook">Twitter</a> | <a href="https://discord.gg/5davZnhw3V">Discord</a>
 </p>
 
+## This fork: install on macOS with Homebrew
+
+This is an unofficial personal fork of Notesnook, not a build from
+Streetwriters. Builds are published as releases here and installed through the
+[jolau/homebrew-notesnook](https://github.com/jolau/homebrew-notesnook) tap.
+Apple Silicon only.
+
+1. Add the tap and trust it (Homebrew only loads casks from trusted taps):
+
+   ```bash
+   brew tap jolau/notesnook
+   ```
+
+   ```bash
+   brew trust jolau/notesnook
+   ```
+
+2. Install. If a `Notesnook.app` is already in `/Applications`, add `--force`
+   to replace it; your notes are kept.
+
+   ```bash
+   brew install --cask notesnook-fork
+   ```
+
+3. Keep it updated automatically with
+   [homebrew-autoupdate](https://github.com/DomT4/homebrew-autoupdate), which
+   runs `brew upgrade` once a day (casks included):
+
+   ```bash
+   brew tap domt4/autoupdate
+   ```
+
+   ```bash
+   brew autoupdate start --upgrade --cleanup
+   ```
+
+   Or update by hand with `brew upgrade`.
+
+On the first launch, macOS asks whether Notesnook may use "Notesnook Safe
+Storage" in your keychain: choose **Always Allow**. The app's own updater is
+turned off, since official updates would replace the fork; an upgrade quits
+Notesnook if it is running.
+
 ## Overview
 
 Notesnook is a free (as in speech) & open-source note-taking app focused on user privacy & ease of use. To ensure zero knowledge principles, Notesnook encrypts everything on your device using `XChaCha20-Poly1305` & `Argon2`.
